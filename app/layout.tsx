@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
+import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const nohemi = localFont({
+  src: "../public/nohemi-font-family/Nohemi-VF-BF6438cc58ad63d.ttf",
+  variable: "--font-nohemi",
+  weight: "100 900",
 });
 
 const geistMono = Geist_Mono({
@@ -25,7 +27,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${nohemi.variable} ${geistMono.variable} antialiased`}
       >
         {children}
       </body>
